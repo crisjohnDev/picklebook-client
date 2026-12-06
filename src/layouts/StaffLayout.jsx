@@ -81,7 +81,7 @@ export default function StaffLayout() {
             title: "MANAGEMENT",
             items: [
                 {
-                    name: "Customers",
+                    name: "Players",
                     path: "/staff/customers",
                     icon: Users
                 },
