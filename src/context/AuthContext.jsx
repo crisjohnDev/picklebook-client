@@ -14,53 +14,81 @@ export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
-    // Restore authenticated user
+    // Restore authenticated user when the app loads
     useEffect(() => {
-        const token = localStorage.getItem("picklebook_token");
+        const restoreUser = async () => {
+            const token = localStorage.getItem("picklebook_token");
 
-        if (!token) {
-            setLoading(false);
-            return;
-        }
+            if (!token) {
+                setUser(null);
+                setLoading(false);
+                return;
+            }
 
-        const fetchUser = async () => {
             try {
                 const response = await api.get("/auth/me");
-                setUser(response.data.user);
+
+                const authenticatedUser = response.data.user;
+
+                setUser(authenticatedUser);
+
+                localStorage.setItem(
+                    "picklebook_user",
+                    JSON.stringify(authenticatedUser)
+                );
             } catch (error) {
+                console.error("Authentication restore failed:", error);
+
                 localStorage.removeItem("picklebook_token");
                 localStorage.removeItem("picklebook_user");
+
                 setUser(null);
             } finally {
                 setLoading(false);
             }
         };
 
-        fetchUser();
+        restoreUser();
     }, []);
 
     // Login
     const login = async (credentials) => {
-        const response = await api.post("/auth/login", credentials);
+        const response = await api.post(
+            "/auth/login",
+            credentials
+        );
 
         const { token, user } = response.data;
 
+        if (!token || !user) {
+            throw new Error("Invalid login response.");
+        }
+
         localStorage.setItem("picklebook_token", token);
-        localStorage.setItem("picklebook_user", JSON.stringify(user));
+        localStorage.setItem(
+            "picklebook_user",
+            JSON.stringify(user)
+        );
 
         setUser(user);
 
         return user;
     };
 
-    // Register
+    // Customer Registration
     const register = async (userData) => {
-        const response = await api.post(
-            "/auth/register",
-            userData
-        );
+        const response = await api.post("/auth/register", {
+            fullName: userData.fullName.trim(),
+            username: userData.username.trim(),
+            phone: userData.phone.trim(),
+            password: userData.password
+        });
 
         const { token, user } = response.data;
+
+        if (!token || !user) {
+            throw new Error("Invalid registration response.");
+        }
 
         localStorage.setItem("picklebook_token", token);
         localStorage.setItem(
@@ -77,6 +105,7 @@ export const AuthProvider = ({ children }) => {
     const logout = () => {
         localStorage.removeItem("picklebook_token");
         localStorage.removeItem("picklebook_user");
+
         setUser(null);
     };
 

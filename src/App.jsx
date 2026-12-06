@@ -37,9 +37,19 @@ import StaffCustomers from "./pages/staff/Customers";
 import StaffPayments from "./pages/staff/Payments";
 import StaffMyAccount from "./pages/staff/MyAccount";
 
+// Customer Pages
+import CustomerDashboard from "./pages/customer/CustomerDashboard";
+import BrowseCourts from "./pages/customer/BrowseCourts";
+import CourtDetails from "./pages/customer/CourtDetails";
+import BookCourt from "./pages/customer/BookCourt";
+// import MyReservations from "./pages/customer/MyReservations";
+// import PaymentHistory from "./pages/customer/PaymentHistory";
+// import MyAccount from "./pages/customer/MyAccount";
+
 // Layouts
 import AdminLayout from "./layouts/AdminLayout";
 import StaffLayout from "./layouts/StaffLayout";
+import CustomerLayout from "./layouts/CustomerLayout";
 
 // Route Protection
 import ProtectedRoute from "./components/common/ProtectedRoute";
@@ -57,7 +67,7 @@ function getDashboardPath(role) {
             return "/staff/dashboard";
 
         case "customer":
-            return "/";
+            return "/customer/dashboard";
 
         default:
             return "/login";
@@ -268,6 +278,32 @@ function AppRoutes() {
                         element={<StaffMyAccount />}
                     />
 
+                </Route>
+            </Route>
+
+            {/* CUSTOMER ROUTES */}
+
+            <Route
+                path="/customer"
+                element={
+                    <ProtectedRoute allowedRoles={["customer"]} />
+                }
+            >
+                <Route element={<CustomerLayout />}>
+                    <Route
+                        path="dashboard"
+                        element={<CustomerDashboard />}
+                    />
+
+                    <Route
+                        path="courts"
+                        element={<BrowseCourts />}
+                    />
+                    <Route path="courts/:id" element={<CourtDetails />} />
+                    <Route
+                        path="courts/:id/book"
+                        element={<BookCourt />}
+                    />
                 </Route>
             </Route>
 

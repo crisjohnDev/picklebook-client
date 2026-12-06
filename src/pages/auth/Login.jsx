@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import {
     LockKeyhole,
@@ -19,27 +19,16 @@ export default function Login() {
     const navigate = useNavigate();
     const { login } = useAuth();
 
-    // ==========================================
-    // LOGIN FORM STATE
-    // ==========================================
-
     const [formData, setFormData] = useState({
         username: "",
         password: ""
     });
 
-    // ==========================================
-    // UI STATES
-    // ==========================================
-
     const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
-    // ==========================================
     // HANDLE INPUT CHANGES
-    // ==========================================
-
     const handleChange = (e) => {
         const { name, value } = e.target;
 
@@ -53,11 +42,7 @@ export default function Login() {
         }
     };
 
-    // ==========================================
-    // HANDLE LOGIN SUBMISSION
-    // ==========================================
-
-
+    // HANDLE LOGIN
     const handleSubmit = async (e) => {
         e.preventDefault();
 
@@ -70,7 +55,6 @@ export default function Login() {
                 password: formData.password
             });
 
-            // Redirect users according to their roles
             switch (user.role) {
                 case "admin":
                     navigate("/admin/dashboard", {
@@ -85,7 +69,7 @@ export default function Login() {
                     break;
 
                 case "customer":
-                    navigate("/", {
+                    navigate("/customer/dashboard", {
                         replace: true
                     });
                     break;
@@ -105,43 +89,28 @@ export default function Login() {
         }
     };
 
-
-    // ==========================================
-    // RENDER
-    // ==========================================
-
     return (
         <div className="min-h-screen bg-[#f5f8f6] lg:grid lg:grid-cols-2">
 
-            {/* ==================================
-                LEFT SIDE - BRAND BANNER
-            ================================== */}
+            {/* LEFT SIDE - BRAND BANNER */}
 
             <section className="relative hidden min-h-screen overflow-hidden bg-white lg:flex lg:items-center lg:justify-center">
 
-                {/* Banner Background */}
-
                 <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-white to-slate-100" />
-
-                {/* Decorative Shapes */}
 
                 <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-emerald-100/50 blur-3xl" />
 
                 <div className="absolute -bottom-32 -right-20 h-96 w-96 rounded-full bg-teal-100/50 blur-3xl" />
 
-                {/* Banner Image */}
-
                 <div className="relative z-10 flex h-full w-full items-center justify-center p-5 xl:p-10">
-
                     <img
                         src="/picklebook-banner.png"
                         alt="PickleBook - Pickleball Court Management"
                         className="max-h-[95vh] w-full object-contain"
                     />
-
                 </div>
 
-                {/* Bottom Branding */}
+                {/* BOTTOM BRANDING */}
 
                 <div className="absolute bottom-7 left-0 right-0 z-20 flex justify-center">
                     <div className="flex items-center gap-2 rounded-full border border-white/80 bg-white/80 px-5 py-2.5 shadow-lg shadow-slate-900/5 backdrop-blur-md">
@@ -157,23 +126,21 @@ export default function Login() {
 
             </section>
 
-            {/* ==================================
-                RIGHT SIDE - LOGIN
-            ================================== */}
+            {/* RIGHT SIDE - LOGIN */}
 
             <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-5 py-10 sm:px-10 lg:px-12 xl:px-20">
 
-                {/* Decorative Background */}
+                {/* DECORATIVE BACKGROUND */}
 
                 <div className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-emerald-100/60 blur-3xl" />
 
                 <div className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-teal-100/50 blur-3xl" />
 
-                {/* Login Container */}
+                {/* LOGIN CONTAINER */}
 
                 <div className="relative z-10 w-full max-w-md">
 
-                    {/* Mobile Logo */}
+                    {/* MOBILE LOGO */}
 
                     <div className="mb-10 flex items-center gap-3 lg:hidden">
 
@@ -193,11 +160,11 @@ export default function Login() {
 
                     </div>
 
-                    {/* Login Card */}
+                    {/* LOGIN CARD */}
 
                     <div className="rounded-[2rem] border border-white bg-white/90 p-7 shadow-2xl shadow-slate-900/5 backdrop-blur-xl sm:p-9">
 
-                        {/* Header */}
+                        {/* HEADER */}
 
                         <div className="mb-8">
 
@@ -209,6 +176,7 @@ export default function Login() {
 
                                 <div className="flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-2 text-emerald-700">
                                     <ShieldCheck size={14} />
+
                                     <span className="text-[10px] font-bold uppercase tracking-wider">
                                         Secure Login
                                     </span>
@@ -226,6 +194,7 @@ export default function Login() {
 
                             <h2 className="text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-4xl">
                                 Sign in to
+
                                 <span className="block text-emerald-600">
                                     PickleBook.
                                 </span>
@@ -238,7 +207,7 @@ export default function Login() {
 
                         </div>
 
-                        {/* Error Message */}
+                        {/* ERROR MESSAGE */}
 
                         {error && (
                             <div
@@ -246,16 +215,15 @@ export default function Login() {
                                 role="alert"
                             >
                                 <ShieldCheck size={18} className="mt-0.5 shrink-0" />
-
                                 <span>{error}</span>
                             </div>
                         )}
 
-                        {/* Login Form */}
+                        {/* LOGIN FORM */}
 
                         <form onSubmit={handleSubmit} className="space-y-5">
 
-                            {/* Username */}
+                            {/* USERNAME */}
 
                             <div>
                                 <label
@@ -290,7 +258,7 @@ export default function Login() {
                                 </div>
                             </div>
 
-                            {/* Password */}
+                            {/* PASSWORD */}
 
                             <div>
                                 <label
@@ -320,7 +288,7 @@ export default function Login() {
                                         className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-3.5 pl-12 pr-12 text-sm font-medium text-slate-800 outline-none transition placeholder:font-normal placeholder:text-slate-400 hover:border-slate-300 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:opacity-60"
                                     />
 
-                                    {/* Show / Hide Password */}
+                                    {/* SHOW / HIDE PASSWORD */}
 
                                     <button
                                         type="button"
@@ -344,7 +312,7 @@ export default function Login() {
                                 </div>
                             </div>
 
-                            {/* Sign In Button */}
+                            {/* SIGN IN BUTTON */}
 
                             <button
                                 type="submit"
@@ -370,9 +338,26 @@ export default function Login() {
 
                         </form>
 
-                        {/* Security Information */}
+                        {/* CREATE ACCOUNT - TEXT ONLY */}
 
-                        <div className="mt-7 flex items-center justify-center gap-2 border-t border-slate-100 pt-6">
+                        <div className="mt-6 text-center">
+
+                            <p className="text-sm text-slate-500">
+                                Don't have an account?{" "}
+
+                                <Link
+                                    to="/register"
+                                    className="font-bold text-emerald-700 transition hover:text-emerald-800 hover:underline"
+                                >
+                                    Create Account
+                                </Link>
+                            </p>
+
+                        </div>
+
+                        {/* SECURITY INFORMATION */}
+
+                        <div className="mt-6 flex items-center justify-center gap-2 border-t border-slate-100 pt-6">
 
                             <ShieldCheck
                                 size={16}
@@ -387,7 +372,7 @@ export default function Login() {
 
                     </div>
 
-                    {/* Footer */}
+                    {/* FOOTER */}
 
                     <div className="mt-8 text-center">
 
@@ -402,6 +387,7 @@ export default function Login() {
                     </div>
 
                 </div>
+
             </section>
 
         </div>
