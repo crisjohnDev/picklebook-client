@@ -55,7 +55,7 @@ const navigation = [
         roles: ["admin"]
     },
     {
-        name: "Customers",
+        name: "Players",
         path: "/admin/customers",
         icon: Users
     },
